@@ -23,7 +23,9 @@ python -m http.server 8000
 
 ## 部署
 
-仓库已配置 GitHub Actions，推送到 `main` 分支后会自动发布到 GitHub Pages。
+GitHub Pages 已配置为从 `main` 分支根目录发布，线上地址：<https://yoseya2410.github.io/Stars/>
+
+推送到 `main` 分支后，Pages 会自动重新构建。本地运行与线上部署均需通过 HTTP 服务访问，以支持 ES Module。
 
 ## 技术与素材
 
