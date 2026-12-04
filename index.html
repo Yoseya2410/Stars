@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Stars</title>
+  <link rel="icon" type="image/png" href="./src/assets/logo.png" />
+  <link rel="stylesheet" href="./src/style/base.css" />
+  <link rel="stylesheet" href="./src/style/panel.css" />
+  <link rel="stylesheet" href="./src/style/timeline.css" />
+  <link rel="stylesheet" href="./src/style/mobile.css" />
+<script type="importmap">
+{ "imports": { "three": "./src/lib/three/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="loader">
+  <img class="loader-logo" src="./src/assets/logo_transparent.png" alt="Stars" />
+  <div class="loadbar-wrap"><div id="loadbar"></div></div>
+  <div id="loadpct">0%</div>
+</div>
+
+<button id="toggleUI" title="显示/隐藏面板">☰</button>
+<div id="toast"></div>
+
+<div id="panel">
+  <div id="panelHead">
+    <div id="dragHandle" title="上下拖动调整高度"></div>
+    <div class="time-ruler" id="timeRuler" title="左右拖动调整时间 · 滚轮或双指缩放刻度">
+      <div class="ruler-track" id="rulerTrack"></div>
+      <div class="ruler-cursor"></div>
+      <b class="ruler-unit" id="rulerUnit"></b>
+    </div>
+  </div>
+  <div id="panelBody">
+  <div class="p-stats">
+    <div><span>半径</span><b id="statR">6,371 km</b></div>
+    <div><span>自转周期</span><b id="statDay">23h 56m</b></div>
+    <div><span>公转周期</span><b id="statYear">365.3 d</b></div>
+  </div>
+  <div class="phase-row" id="phaseInfo">月相 —</div>
+  <div class="sep"></div>
+
+  <div class="ctrl">
+    <label>观测天体 <b id="bodyLabel">地球</b></label>
+    <div class="planet-grid" id="planetGrid"></div>
+  </div>
+
+  <div class="ctrl">
+    <label>时间流速 <b id="vSpeed">1×</b></label>
+    <input type="range" id="sSpeed" min="0" max="6" step="1" value="0" />
+    <div class="speed-ticks" id="speedTicks">
+      <span data-i="0" style="--p:0">1×</span><span data-i="1" style="--p:.1667">10×</span><span data-i="2" style="--p:.3333">1分/秒</span>
+      <span data-i="3" style="--p:.5">10分/秒</span><span data-i="4" style="--p:.6667">1时/秒</span><span data-i="5" style="--p:.8333">1天/秒</span>
+      <span data-i="6" style="--p:1">1年/秒</span>
+    </div>
+    <div class="btn-row"><button class="main" id="nowBtn">回到现在（UTC）</button></div>
+  </div>
+
+  <details class="sect" id="settingsSect">
+    <summary><span>设置</span><i class="chev"></i></summary>
+    <div class="sect-body">
+      <div class="switches">
+        <div class="sw-item on">
+          <div class="tg on" data-k="clouds"><span>云层</span><i></i></div>
+          <div class="ctrl" id="cloudCtrl">
+            <label>云层浓度 <b id="vCloud">85%</b></label>
+            <input type="range" id="sCloud" min="0" max="100" step="1" value="85" />
+          </div>
+        </div>
+        <div class="sw-item on">
+          <div class="tg on" data-k="lights"><span>城市灯光</span><i></i></div>
+          <div class="ctrl" id="lightCtrl">
+            <label>灯光亮度 <b id="vLight">0%</b></label>
+            <input type="range" id="sLight" min="0" max="250" step="5" value="0" />
+          </div>
+        </div>
+        <div class="sw-item on">
+          <div class="tg on" data-k="stars"><span>星空</span><i></i></div>
+        </div>
+        <div class="sw-item on">
+          <div class="tg on" data-k="galaxy"><span>银河带</span><i></i></div>
+        </div>
+        <div class="sw-item on">
+          <div class="tg on" data-k="groundFrame"><span>地面参考系</span><i></i></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="sect" id="demoSect">
+    <summary><span>演示</span><i class="chev"></i></summary>
+    <div class="sect-body">
+      <div class="ctrl">
+        <label>日月食 <b id="eventKind">等待查询</b></label>
+        <div class="btn-row">
+          <button class="main" id="solarBtn">下一次日食</button>
+          <button class="main" id="lunarBtn">下一次月食</button>
+        </div>
+        <div class="btn-row"><button class="main" id="groundBtn">地面视角看日食</button></div>
+        <div class="event" id="eventInfo">依据真实历表搜索下一次食，并跳转到食甚时刻。</div>
+      </div>
+    </div>
+  </details>
+  </div>
+</div>
+
+  <script type="module" src="./src/script/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+#dragHandle{ display:none; }
+  /* 时间轴：桌面端固定在屏幕最底部，透明背景 */
+  .time-ruler{
+    display:block; position:fixed; left:0; right:0; bottom:0; z-index:9;
+    height:56px; overflow:hidden; touch-action:none; cursor:ew-resize;
+    background:transparent;
+  }
+  @keyframes rulerZoomFade{ from{opacity:.35} to{opacity:1} }
+  .ruler-track{
+    position:absolute; left:50%; top:0; height:100%; width:912px; margin-left:-456px;
+    display:flex; align-items:flex-end; will-change:transform;
+  }
+  .ruler-track.zooming{
+    transition:transform .28s cubic-bezier(.2,.8,.2,1);
+    animation:rulerZoomFade .28s ease;
+  }
+  .ruler-track span{
+    position:relative; flex:0 0 48px; height:100%; display:flex; flex-direction:column;
+    justify-content:flex-end; align-items:center; font-size:9px; color:#8ea3c8;
+    font-variant-numeric:tabular-nums;
+  }
+  .ruler-track span::before{
+    content:""; width:1px; height:8px; background:rgba(255,255,255,.25); margin-bottom:4px;
+  }
+  .ruler-track span.major{ color:#dce9ff; }
+  .ruler-track span.major::before{ height:14px; background:rgba(120,170,255,.7); }
+  .ruler-track span em{ font-style:normal; }
+  .ruler-track span i{
+    position:absolute; bottom:4px; width:1px; height:5px;
+    background:rgba(255,255,255,.14);
+  }
+  .ruler-cursor{
+    position:absolute; left:50%; top:5px; bottom:0; width:1px;
+    background:var(--accent); box-shadow:0 0 8px var(--accent); pointer-events:none;
+  }
+  .ruler-unit{
+    position:absolute; right:8px; top:4px; z-index:2; pointer-events:none;
+    font-size:8px; font-weight:400; color:rgba(190,210,245,.55); letter-spacing:.3px;
+  }
